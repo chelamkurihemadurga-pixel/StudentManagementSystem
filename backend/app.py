@@ -67,24 +67,22 @@ def register():
         conn = get_conn()
         cur = conn.cursor()
 
+        # ✅ ONLY CHECK USERNAME EXISTS
         cur.execute(
             "SELECT * FROM users WHERE username=?",
             (username,)
         )
 
         user = cur.fetchone()
-        stored_password=user[2]
-        if user and bcrypt.checkpw(
-            password.encode("utf-8"),
-            stored_password.encode("utf-8")
-        ):
-        
+
+        if user:
             conn.close()
             return jsonify({
                 "success": False,
-                "message": "User Already Exists"
+                "message": "Username Already Exists"
             }), 400
 
+        # ✅ HASH PASSWORD
         hashed_password = bcrypt.hashpw(
             password.encode("utf-8"),
             bcrypt.gensalt()
@@ -102,12 +100,6 @@ def register():
             "success": True,
             "message": "User Registered Successfully"
         }), 201
-
-    except sqlite3.IntegrityError:
-        return jsonify({
-            "success": False,
-            "message": "Username Already Exists"
-        }), 400
 
     except Exception as e:
         print(e)
