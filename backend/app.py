@@ -73,8 +73,12 @@ def register():
         )
 
         user = cur.fetchone()
-
-        if user:
+        stored_password=user[2]
+        if user and bcrypt.checkpw(
+            password.encode("utf-8"),
+            stored_password.encode("utf-8")
+        ):
+        
             conn.close()
             return jsonify({
                 "success": False,
