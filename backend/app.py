@@ -43,6 +43,12 @@ create_tables()
 def get_conn():
     conn=sqlite3.connect("project.db")
     return conn
+@app.route("/")
+def home():
+    return jsonify({
+        "success": True,
+        "message": "Student Management System API is running"
+    })
 #--------------------register-route-------------
 @app.route("/register", methods=["POST"])
 def register():
