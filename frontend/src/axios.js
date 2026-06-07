@@ -1,6 +1,6 @@
 import axios from "axios";
 //------Backend Link Defined-----
-const instance=axios.create({baseURL:"https://YOUR-NEW-RENDER-URL.onrender.com"})
+const instance=axios.create({baseURL:"https://student-management-backend-79jb.onrender.com"})
 //------Intercepters for Attach Tokens-----------
 instance.interceptors.request.use((req)=>{
     const token=localStorage.getItem("token");
